@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUICE WORLD | Discover the Difference</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  --white: #FFFFFF;
+  --cream: #FAF7F2;
+  --stone: #F0EBE1;
+  --green-deep: #0D2818;
+  --green-mid: #1A4A2E;
+  --green-light: #2D6A4F;
+  --orange: #E8621A;
+  --orange-soft: #F5956A;
+  --text-dark: #111111;
+  --text-mid: #444444;
+  --text-light: #888888;
+  --border: #E5E0D8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-mid);
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  font-size: 16px;
+  background-color: var(--white);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .serif {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+a, button {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+img { max-width: 100%; display: block; }
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section { padding: 96px 0; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Navigation */
+.navbar {
+  position: fixed; top: 0; left: 0; width: 100%; height: 68px;
+  background: rgba(13, 40, 24, 0.96);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  z-index: 1000; transition: background-color 0.3s ease;
+  display: flex; align-items: center;
+}
+.navbar.scrolled { background: #0D2818; }
+
+.nav-container {
+  width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+
+.nav-logo { color: var(--white); display: flex; flex-direction: column; }
+.nav-logo-title {
+  font-family: 'Cormorant Garamond', serif; font-weight: 600;
+  font-size: 22px; letter-spacing: 0.08em; line-height: 1;
+}
+.nav-logo-sub {
+  font-family: 'DM Sans', sans-serif; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.15em; margin-top: 4px; opacity: 0.8;
+}
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-weight: 400; font-size: 14px; color: rgba(255, 255, 255, 0.75);
+  padding-bottom: 4px; border-bottom: 1px solid transparent;
+}
+.nav-links a:hover { color: var(--white); border-bottom: 1px solid var(--orange); }
+
+.nav-right { display: flex; align-items: center; gap: 24px; }
+.nav-phone { font-size: 13px; color: var(--white); font-weight: 400; }
+.nav-btn {
+  border: 1px solid var(--white); color: var(--white);
+  padding: 10px 20px; border-radius: 4px; font-size: 14px; font-weight: 500;
+}
+.nav-btn:hover { background: var(--white); color: var(--green-deep); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; padding: 8px;
+}
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: 0.3s; }
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+  background: var(--green-deep); z-index: 2000;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+}
+.mobile-menu.active { opacity: 1; pointer-events: auto; }
+.mobile-menu-close {
+  position: absolute; top: 24px; right: 24px; color: var(--white); font-size: 32px;
+}
+.mobile-menu-links { display: flex; flex-direction: column; gap: 32px; text-align: center; }
+.mobile-menu-links a { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: var(--white); }
+
+/* Hero Section */
+.hero {
+  position: relative; min-height: 100vh; display: flex; align-items: center;
+  background-image: url('https://images.unsplash.com/photo-1600718374662-0483d2b9da44?w=1600&q=85');
+  background-size: cover; background-position: center;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(13,40,24,0.88) 40%, rgba(13,40,24,0.3) 100%);
+}
+.hero-container {
+  position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto;
+  padding: 120px 24px 64px; display: flex; justify-content: space-between; align-items: flex-end; height: 100%;
+}
+.hero-left { max-width: 560px; }
+.hero-label { color: var(--orange-soft); margin-bottom: 24px; }
+.hero-title {
+  font-size: 72px; color: var(--white); line-height: 1.1; font-weight: 300; margin-bottom: 32px;
+}
+.word {
+  opacity: 0; transform: translateY(20px); display: inline-block;
+  animation: fadeUpWord 0.8s forwards;
+}
+@keyframes fadeUpWord { to { opacity: 1; transform: translateY(0); } }
+
+.hero-body {
+  font-weight: 300; font-size: 17px; color: rgba(255, 255, 255, 0.78);
+  max-width: 420px; margin-bottom: 48px;
+}
+.hero-buttons { display: flex; gap: 16px; margin-bottom: 32px; }
+.btn-primary {
+  background: var(--orange); color: var(--white); padding: 14px 32px;
+  border-radius: 4px; font-weight: 500; display: inline-block;
+}
+.btn-primary:hover { background: #d65512; }
+.btn-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.5); color: var(--white);
+  padding: 14px 32px; border-radius: 4px; font-weight: 500; display: inline-block;
+}
+.btn-secondary:hover { border-color: var(--white); }
+
+.hero-stats { display: flex; gap: 32px; }
+.stat-item { display: flex; flex-direction: column; position: relative; }
+.stat-item:not(:last-child)::after {
+  content: ''; position: absolute; right: -16px; top: 10%; height: 80%; width: 1px; background: rgba(255, 255, 255, 0.3);
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; color: var(--white); line-height: 1.2;
+}
+.stat-label { font-size: 11px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+
+.hero-right { margin-bottom: 32px; }
+.floating-card { background: var(--white); border-radius: 8px; padding: 20px 24px; width: 280px; }
+.fc-label { color: var(--orange); margin-bottom: 8px; }
+.fc-title { font-size: 24px; margin-bottom: 4px; }
+.fc-desc { font-size: 13px; color: var(--text-mid); margin-bottom: 12px; line-height: 1.5; }
+.fc-price { font-weight: 500; font-size: 14px; color: var(--text-dark); }
+
+/* Marquee */
+.marquee-container {
+  width: 100%; background: var(--green-deep); height: 48px; overflow: hidden;
+  display: flex; align-items: center; white-space: nowrap;
+}
+.marquee-content { display: flex; width: max-content; animation: marquee 25s linear infinite; }
+.marquee-container:hover .marquee-content { animation-play-state: paused; }
+.marquee-text {
+  font-weight: 500; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--orange-soft); padding-right: 16px;
+}
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* About Section */
+.about-section { background: var(--cream); }
+.about-grid { display: grid; grid-template-columns: 55% 45%; gap: 64px; align-items: center; }
+.about-label { color: var(--text-light); margin-bottom: 24px; display: block; }
+.about-title { font-size: 48px; color: var(--green-deep); line-height: 1.1; margin-bottom: 32px; }
+.about-text { font-weight: 300; margin-bottom: 24px; }
+.about-link { color: var(--green-light); font-weight: 500; display: inline-block; margin-top: 16px; }
+.about-link:hover { text-decoration: underline; }
+
+.about-images { position: relative; padding-bottom: 80px; }
+.about-img-top { width: 100%; height: 480px; object-fit: cover; }
+.about-img-bottom {
+  position: absolute; bottom: 0; left: -32px; width: 75%; height: 320px;
+  object-fit: cover; border-left: 4px solid var(--orange);
+}
+
+/* Menu Section */
+.menu-section { background: var(--white); }
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-header .label { color: var(--text-light); margin-bottom: 16px; display: block; }
+.section-header h2 { font-size: 48px; max-width: 600px; margin: 0 auto; line-height: 1.1; }
+
+.menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.menu-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.menu-img-wrapper { width: 100%; height: 400px; overflow: hidden; }
+.menu-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.menu-card:hover .menu-img-wrapper img { transform: scale(1.03); }
+.menu-content { padding: 24px; }
+.menu-label { color: var(--text-light); margin-bottom: 8px; display: block; }
+.menu-title { font-size: 24px; margin-bottom: 8px; }
+.menu-desc { font-weight: 300; font-size: 14px; margin-bottom: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.menu-link { color: var(--green-light); font-size: 14px; font-weight: 500; }
+.menu-link:hover { text-decoration: underline; }
+
+/* Image Break */
+.image-break {
+  width: 100%; height: 500px;
+  background-image: url('https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=800&q=80');
+  background-size: cover; background-position: center; background-attachment: fixed;
+  position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.image-break::before { content: ''; position: absolute; inset: 0; background: rgba(13, 40, 24, 0.55); }
+.image-break-content { position: relative; z-index: 1; padding: 0 24px; max-width: 800px; }
+.image-break-quote {
+  font-size: 52px; color: var(--white); font-weight: 300; font-style: italic; line-height: 1.2; margin-bottom: 24px;
+}
+.image-break-author { font-size: 14px; color: rgba(255, 255, 255, 0.65); letter-spacing: 0.1em; }
+
+/* Pillars Section */
+.pillars-section { background: var(--stone); }
+.pillars-header { margin-bottom: 64px; }
+.pillars-header .label { display: block; margin-bottom: 16px; }
+.pillars-header h2 { font-size: 48px; color: var(--green-deep); line-height: 1.1; }
+.pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.pillar { padding: 0 32px; border-right: 1px solid var(--border); }
+.pillar:last-child { border-right: none; }
+.pillar:first-child { padding-left: 0; }
+.pillar-num {
+  font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 300;
+  color: var(--border); line-height: 1; margin-bottom: 24px;
+}
+.pillar-title { font-size: 18px; font-weight: 500; color: var(--text-dark); margin-bottom: 16px; }
+.pillar-text { font-weight: 300; font-size: 15px; }
+
+/* Locations Section */
+.locations-section { background: var(--white); }
+.locations-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+}
+.location-card {
+  padding: 48px 32px; background: transparent; border-right: 1px solid var(--border);
+  border-left: 3px solid transparent; transition: border-color 0.3s ease;
+  display: flex; flex-direction: column;
+}
+.location-card:last-child { border-right: none; }
+.location-card:hover { border-left-color: var(--green-light); }
+.loc-country { font-size: 18px; font-weight: 500; color: var(--text-dark); margin-bottom: 12px; }
+.loc-badge {
+  font-size: 10px; text-transform: uppercase; border: 1px solid;
+  padding: 3px 10px; border-radius: 4px; display: inline-block; margin-bottom: 24px;
+}
+.badge-orange { color: var(--orange); border-color: var(--orange); }
+.badge-green { color: var(--green-light); border-color: var(--green-light); }
+.badge-soft { color: var(--orange-soft); border-color: var(--orange-soft); }
+.loc-text { font-weight: 300; font-size: 15px; margin-bottom: 8px; }
+.loc-img {
+  margin-top: 32px; height: 200px; width: 100%; object-fit: cover;
+  border-radius: 4px; margin-top: auto;
+}
+
+/* Contact Section */
+.contact-section { background: var(--green-deep); color: var(--white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.contact-label { color: rgba(255, 255, 255, 0.6); margin-bottom: 24px; display: block; }
+.contact-title { font-size: 52px; color: var(--white); line-height: 1.1; margin-bottom: 24px; }
+.contact-text { font-weight: 300; color: rgba(255, 255, 255, 0.7); margin-bottom: 40px; }
+.contact-details { display: flex; flex-direction: column; gap: 16px; }
+.contact-line { display: flex; align-items: center; gap: 12px; font-weight: 300; }
+.contact-icon {
+  width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.wa-card {
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px; padding: 40px;
+}
+.wa-title { font-size: 36px; color: var(--white); margin-bottom: 16px; }
+.wa-sub { font-weight: 300; color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+.wa-btn {
+  background: var(--orange); color: var(--white); width: 100%; padding: 16px;
+  border-radius: 4px; font-weight: 500; font-size: 16px; display: block;
+  text-align: center; margin-bottom: 16px;
+}
+.wa-btn:hover { background: #d65512; }
+.wa-note { font-weight: 300; font-size: 13px; color: rgba(255, 255, 255, 0.5); text-align: center; }
+
+/* Footer */
+.footer { background: #080F0A; color: var(--white); padding: 96px 0 32px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 64px; }
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.footer-tagline { font-weight: 300; font-size: 13px; color: rgba(255, 255, 255, 0.5); margin-bottom: 24px; }
+.footer-certs { font-size: 11px; color: var(--orange-soft); text-transform: uppercase; letter-spacing: 0.15em; }
+.footer-col h4 { font-size: 14px; font-weight: 500; margin-bottom: 24px; color: var(--white); }
+.footer-links { display: flex; flex-direction: column; gap: 12px; }
+.footer-links a, .footer-links span { font-weight: 300; font-size: 14px; color: rgba(255, 255, 255, 0.6); }
+.footer-links a:hover { color: var(--white); }
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 32px;
+  display: flex; justify-content: space-between; font-weight: 300; font-size: 13px; color: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-img-bottom { left: 0; width: 85%; }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .pillars-grid { grid-template-columns: repeat(2, 1fr); gap: 48px 0; }
+  .pillar:nth-child(2) { border-right: none; }
+  .pillar:nth-child(3) { padding-left: 0; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links, .nav-right { display: none; }
+  .hamburger { display: flex; }
+  .hero-container { flex-direction: column; justify-content: center; align-items: flex-start; padding-top: 100px; }
+  .hero-title { font-size: 52px; }
+  .hero-right { display: none; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .image-break-quote { font-size: 36px; }
+  .pillars-grid { grid-template-columns: 1fr; gap: 48px 0; }
+  .pillar { padding: 0 !important; border-right: none !important; }
+  .locations-grid { grid-template-columns: 1fr; border: none; gap: 24px; }
+  .location-card { border: 1px solid var(--border); border-radius: 8px; padding: 32px 24px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-title">JUICE WORLD</span>
+      <span class="nav-logo-sub">EST. JEDDAH · SINCE 1987</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#locations">Locations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-phone">+968 22060 579</span>
+      <a href="https://wa.me/c/96894495994" target="_blank" class="nav-btn">Order on WhatsApp</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-menu-close" id="close-menu" aria-label="Close Menu">✕</button>
+  <div class="mobile-menu-links">
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#locations">Locations</a>
+    <a href="#contact">Contact</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-container">
+    <div class="hero-left">
+      <div class="label hero-label">ISO 9001:2015 · HACCP CERTIFIED</div>
+      <h1 class="hero-title">
+        <span class="word">Nature's</span> <span class="word">Best,</span><br>
+        <span class="word">In</span> <span class="word">Every</span> <span class="word">Glass.</span>
+      </h1>
+      <p class="hero-body reveal">
+        Over 200 hand-crafted juices, smoothies, and fruit creations. 
+        Made fresh daily from organically sourced ingredients across 
+        our outlets in Oman, Saudi Arabia, and the UAE.
+      </p>
+      <div class="hero-buttons reveal">
+        <a href="#menu" class="btn-primary">Explore the Menu</a>
+        <a href="#about" class="btn-secondary">Our Story</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat-item">
+          <span class="stat-num">200+</span>
+          <span class="stat-label">Varieties</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Countries</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">1987</span>
+          <span class="stat-label">Est.</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right reveal">
+      <div class="floating-card">
+        <div class="label fc-label">Today's Special</div>
+        <h3 class="serif fc-title">Watermelon Mint Cooler</h3>
+        <p class="fc-desc">Fresh watermelon · Garden mint · Sea salt</p>
+        <div class="fc-price">From OMR 1.200</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-container">
+  <div class="marquee-content">
+    <span class="marquee-text">FRESHLY MADE DAILY · ISO 9001:2015 CERTIFIED · 200+ VARIETIES · SERVED ACROSS OMAN · UAE · SAUDI ARABIA · HACCP CERTIFIED · ORGANIC INGREDIENTS · </span>
+    <span class="marquee-text">FRESHLY MADE DAILY · ISO 9001:2015 CERTIFIED · 200+ VARIETIES · SERVED ACROSS OMAN · UAE · SAUDI ARABIA · HACCP CERTIFIED · ORGANIC INGREDIENTS · </span>
+  </div>
+</div>
+
+<section id="about" class="section about-section">
+  <div class="container about-grid">
+    <div class="about-content reveal">
+      <span class="label about-label">OUR STORY</span>
+      <h2 class="about-title serif">Born from a dream<br>of pure ingredients.</h2>
+      <p class="about-text">
+        Juice World was founded in Jeddah, Saudi Arabia, with one 
+        unwavering belief — that great taste and genuine health 
+        should never be a compromise. Starting from a single outlet, 
+        we have grown into a certified, multi-country operation 
+        trusted by thousands of health-conscious customers every day.
+      </p>
+      <p class="about-text">
+        Today, as an ISO 9001:2015 and HACCP certified company, 
+        we bring over 200 varieties of fresh juices, fruit salads, 
+        smoothies, and wholesome hot food to our guests across 
+        Oman, Saudi Arabia, and the UAE.
+      </p>
+      <a href="#" class="about-link">Read our full story &rarr;</a>
+    </div>
+    <div class="about-images reveal">
+      <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=800&q=80" alt="Fresh fruits flat lay" class="about-img-top" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Outlet interior" class="about-img-bottom" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="section menu-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">WHAT WE SERVE</span>
+      <h2 class="serif">A menu built around what your body craves.</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="menu-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=800&q=80" alt="Fruit Juices" loading="lazy">
+        </div>
+        <div class="menu-content">
+          <span class="label menu-label">CATEGORY</span>
+          <h3 class="serif menu-title">Fruit Juices</h3>
+          <p class="menu-desc">Freshly squeezed, 100% pure fruit juices.</p>
+          <a href="#" class="menu-link">View items &rarr;</a>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1505575967455-40e256f73a0e?w=800&q=80" alt="Fruit Salads" loading="lazy">
+        </div>
+        <div class="menu-content">
+          <span class="label menu-label">CATEGORY</span>
+          <h3 class="serif menu-title">Fruit Salads</h3>
+          <p class="menu-desc">Vibrant bowls of seasonal fresh fruits.</p>
+          <a href="#" class="menu-link">View items &rarr;</a>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1638176066666-ffb2f013c7dd?w=800&q=80" alt="Smoothies" loading="lazy">
+        </div>
+        <div class="menu-content">
+          <span class="label menu-label">CATEGORY</span>
+          <h3 class="serif menu-title">Smoothies</h3>
+          <p class="menu-desc">Thick, creamy, and nutrient-packed blends.</p>
+          <a href="#" class="menu-link">View items &rarr;</a>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1577805947697-89e18249d767?w=800&q=80" alt="Shakes" loading="lazy">
+        </div>
+        <div class="menu-content">
+          <span class="label menu-label">CATEGORY</span>
+          <h3 class="serif menu-title">Shakes</h3>
+          <p class="menu-desc">Indulgent milkshakes made with real ingredients.</p>
+          <a href="#" class="menu-link">View items &rarr;</a>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800&q=80" alt="Hot Food" loading="lazy">
+        </div>
+        <div class="menu-content">
+          <span class="label menu-label">CATEGORY</span>
+          <h3 class="serif menu-title">Hot Food</h3>
+          <p class="menu-desc">Wholesome sandwiches and warm savory bites.</p>
+          <a href="#" class="menu-link">View items &rarr;</a>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1530982011887-3cc11cc85693?w=800&q=80" alt="Yogo Lush" loading="lazy">
+        </div>
+        <div class="menu-content">
+          <span class="label menu-label">CATEGORY</span>
+          <h3 class="serif menu-title">Yogo Lush</h3>
+          <p class="menu-desc">Signature yogurt parfaits with organic toppings.</p>
+          <a href="#" class="menu-link">View items &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="image-break">
+  <div class="image-break-content reveal">
+    <h2 class="image-break-quote serif">Real food doesn't have ingredients —<br>Real food is ingredients.</h2>
+    <p class="image-break-author">— Juice World Philosophy</p>
+  </div>
+</section>
+
+<section class="section pillars-section">
+  <div class="container">
+    <div class="pillars-header reveal">
+      <span class="label">OUR COMMITMENT</span>
+      <h2 class="serif">Quality you can taste.<br>Standards you can trust.</h2>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar reveal">
+        <div class="pillar-num">01</div>
+        <h3 class="pillar-title">Organic Sourcing</h3>
+        <p class="pillar-text">We source only the freshest seasonal fruits and vegetables, selected for flavor, nutrition, and purity.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">02</div>
+        <h3 class="pillar-title">Certified Standards</h3>
+        <p class="pillar-text">ISO 9001:2015 quality management and HACCP food safety certification govern every step of our process.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">03</div>
+        <h3 class="pillar-title">200+ Creations</h3>
+        <p class="pillar-text">From classic OJ to exotic fruit bouquets — our menu spans over 200 unique recipes crafted to delight.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-num">04</div>
+        <h3 class="pillar-title">Daily Fresh</h3>
+        <p class="pillar-text">Nothing sits overnight. Every item is prepared fresh each morning at each of our outlets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="locations" class="section locations-section">
+  <div class="container">
+    <div class="section-header reveal" style="text-align: left;">
+      <span class="label">FIND US</span>
+      <h2 class="serif">Three countries.<br>One standard.</h2>
+    </div>
+    <div class="locations-grid">
+      <div class="location-card reveal">
+        <h3 class="loc-country">Sultanate of Oman</h3>
+        <div><span class="loc-badge badge-orange">Headquarters</span></div>
+        <p class="loc-text">Al Khuwair, Muscat, P.O. Box 841</p>
+        <p class="loc-text">+968 22060 579</p>
+        <p class="loc-text">juiceworldoman@gmail.com</p>
+        <img src="https://images.unsplash.com/photo-1578895101408-1a36b47fa0c4?w=800&q=80" alt="Muscat" class="loc-img" loading="lazy">
+      </div>
+      <div class="location-card reveal">
+        <h3 class="loc-country">Kingdom of Saudi Arabia</h3>
+        <div><span class="loc-badge badge-green">Founding Location</span></div>
+        <p class="loc-text">Multiple outlets across the Kingdom</p>
+        <p class="loc-text">First outlet opened in Jeddah</p>
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Jeddah Outlet" class="loc-img" loading="lazy">
+      </div>
+      <div class="location-card reveal">
+        <h3 class="loc-country">United Arab Emirates</h3>
+        <div><span class="loc-badge badge-soft">Expanding</span></div>
+        <p class="loc-text">Dubai · Sharjah</p>
+        <p class="loc-text">Two active outlets</p>
+        <img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=800&q=80" alt="UAE Fresh Fruits" class="loc-img" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section contact-section">
+  <div class="container contact-grid">
+    <div class="contact-left reveal">
+      <span class="label contact-label">GET IN TOUCH</span>
+      <h2 class="contact-title serif">Ready to taste<br>the difference?</h2>
+      <p class="contact-text">
+        Visit us at any of our outlets, or place your order 
+        directly via WhatsApp. We'd love to serve you.
+      </p>
+      <div class="contact-details">
+        <div class="contact-line">
+          <svg class="contact-icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <span>+968 22060 579</span>
+        </div>
+        <div class="contact-line">
+          <svg class="contact-icon" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <span>juiceworldoman@gmail.com</span>
+        </div>
+        <div class="contact-line">
+          <svg class="contact-icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Al Khuwair, Muscat, Sultanate of Oman</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right reveal">
+      <div class="wa-card">
+        <h3 class="wa-title serif">Order via WhatsApp</h3>
+        <p class="wa-sub">Browse our full catalogue and place your order in minutes.</p>
+        <a href="https://wa.me/c/96894495994" target="_blank" class="wa-btn">Open WhatsApp Menu &rarr;</a>
+        <p class="wa-note">Available daily · Oman, KSA, UAE</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">JUICE WORLD</div>
+        <p class="footer-tagline">Discover the Difference</p>
+        <div class="footer-certs">ISO 9001:2015 · HACCP Certified</div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <div class="footer-links">
+          <a href="#">Home</a>
+          <a href="#about">About</a>
+          <a href="#menu">Menu</a>
+          <a href="#locations">Locations</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Locations</h4>
+        <div class="footer-links">
+          <span>Oman (HQ)</span>
+          <span>Saudi Arabia</span>
+          <span>UAE</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-links">
+          <span>+968 22060 579</span>
+          <span>juiceworldoman@gmail.com</span>
+          <a href="https://wa.me/c/96894495994" target="_blank">WhatsApp Order</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Juice World. All Rights Reserved.</span>
+      <span>Sultanate of Oman · Crafted Fresh Daily</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Mobile menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const closeMenu = document.getElementById('close-menu');
+  const mobileLinks = mobileMenu.querySelectorAll('a');
+
+  function toggleMenu() {
+    mobileMenu.classList.toggle('active');
+    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+  }
+
+  hamburger.addEventListener('click', toggleMenu);
+  closeMenu.addEventListener('click', toggleMenu);
+  mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+  // Intersection Observer for scroll animations
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.2
+  };
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Staggered hero text animation
+  const words = document.querySelectorAll('.word');
+  words.forEach((word, index) => {
+    word.style.animationDelay = `${index * 0.6}s`;
+  });
+</script>
+</body>
+</html>
